@@ -10,5 +10,5 @@ search = Blueprint("search", __name__)
 def find_users():
     term = request.args.get("q", "")
     conn = sqlite3.connect("app.db")
-    rows = conn.execute("SELECT id, email FROM users WHERE email LIKE '%" + term + "%'").fetchall()
+    rows = conn.execute("SELECT id, email FROM users WHERE email LIKE ?", ("%" + term + "%",)).fetchall()
     return jsonify(rows)

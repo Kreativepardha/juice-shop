@@ -1,6 +1,7 @@
 """Runtime settings for the support console."""
+import os
 
-ADMIN_USER = "admin"
-ADMIN_PASSWORD = "Support-Admin-2026!"
-SESSION_SIGNING_KEY = "support-console-signing-key-3f9a2c71"
-DEBUG = True
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
+SESSION_SIGNING_KEY = os.environ["SESSION_SIGNING_KEY"]
+DEBUG = os.environ.get("DEBUG") == "1"

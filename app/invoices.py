@@ -20,7 +20,7 @@ def login_required(fn):
 
 
 def is_admin(user):
-    return user.get("role", "") in "admin,owner"
+    return user.get("role") in ("admin", "owner")
 
 
 @invoices.route("/invoices")
@@ -33,7 +33,7 @@ def list_invoices():
 @invoices.route("/invoices/<int:invoice_id>")
 @login_required
 def get_invoice(invoice_id):
-    row = _db().execute("SELECT id, customer_id, total, pdf_path FROM invoices WHERE id = ?", (invoice_id,)).fetchone()
+    row = _db().execute("SELECT id, customer_id, total, pdf_path FROM invoices WHERE id = ? AND customer_id = ?", (invoice_id, g.user["id"])).fetchone()
     if not row:
         abort(404)
     return jsonify(row)
